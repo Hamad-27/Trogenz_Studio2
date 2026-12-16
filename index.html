@@ -3,147 +3,779 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Trogenz Studio — Independent creative web design and development.">
-  <title>TROGENZ® — Digital Studio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Trogenz Studio | Websites that build businesses</title>
+  <meta name="description" content="Trogenz Studio creates modern, minimal websites for businesses and creative projects.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #f5f5f5;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 88%);
+      margin: auto;
+    }
+
+    header {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #242424;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-contact {
+      color: white !important;
+      border: 1px solid #555;
+      padding: 12px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(58px, 10vw, 112px);
+      line-height: .98;
+      letter-spacing: -7px;
+      font-weight: 600;
+    }
+
+    h1 span {
+      color: #777;
+    }
+
+    .hero-description {
+      color: #999;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 440px;
+      margin-top: 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 38px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      padding: 16px 24px;
+      background: #f5f5f5;
+      color: #080808;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: #cfcfcf;
+      transform: translateY(-3px);
+    }
+
+    .text-link {
+      font-size: 12px;
+      color: #aaa;
+      border-bottom: 1px solid #555;
+      padding-bottom: 5px;
+    }
+
+    .hero-art {
+      position: absolute;
+      right: -130px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 490px;
+      height: 490px;
+      border: 1px solid #252525;
+      border-radius: 50%;
+      opacity: .65;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #303030;
+      border-radius: 50%;
+      inset: 45px;
+    }
+
+    .hero-art::after {
+      inset: 100px;
+    }
+
+    .art-center {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1px solid #555;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .section {
+      padding: 110px 0;
+      border-top: 1px solid #242424;
+    }
+
+    .section-label {
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      max-width: 700px;
+      font-weight: 500;
+    }
+
+    .section-title span {
+      color: #777;
+    }
+
+    .intro-text {
+      color: #999;
+      line-height: 1.9;
+      max-width: 550px;
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 55px;
+    }
+
+    .service-card {
+      border: 1px solid #292929;
+      padding: 30px;
+      min-height: 220px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      background: #111;
+      border-color: #666;
+      transform: translateY(-5px);
+    }
+
+    .service-number {
+      color: #666;
+      font-size: 11px;
+    }
+
+    .service-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 21px;
+      margin-top: 45px;
+    }
+
+    .service-card p {
+      color: #888;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .work-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 50px;
+    }
+
+    .work-card {
+      min-height: 270px;
+      padding: 30px;
+      border: 1px solid #292929;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .3s;
+    }
+
+    .work-card:hover {
+      border-color: #777;
+      background: #101010;
+    }
+
+    .work-card .category {
+      font-size: 10px;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .work-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 35px;
+      letter-spacing: -1px;
+    }
+
+    .work-card p {
+      font-size: 13px;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .work-arrow {
+      align-self: flex-end;
+      font-size: 23px;
+      color: #aaa;
+    }
+
+    .statement {
+      padding: 130px 0;
+      text-align: center;
+    }
+
+    .statement h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(38px, 7vw, 76px);
+      letter-spacing: -4px;
+      font-weight: 500;
+    }
+
+    .statement h2 span {
+      color: #777;
+    }
+
+    .statement p {
+      color: #888;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-section {
+      border-top: 1px solid #242424;
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(45px, 8vw, 85px);
+      letter-spacing: -4px;
+      font-weight: 500;
+    }
+
+    .contact-section p {
+      color: #888;
+      margin: 20px 0 30px;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid #242424;
+      padding: 30px 0;
+      color: #777;
+      font-size: 11px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* CONTACT POPUP */
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+    }
+
+    .contact-popup {
+      background: #101010;
+      border: 1px solid #393939;
+      width: 100%;
+      max-width: 420px;
+      padding: 38px;
+      position: relative;
+      animation: popupIn .25s ease;
+    }
+
+    @keyframes popupIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close-popup {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .contact-popup h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    .contact-popup > p {
+      color: #888;
+      font-size: 13px;
+      margin: 10px 0 28px;
+      line-height: 1.6;
+    }
+
+    .contact-option {
+      display: block;
+      padding: 18px;
+      border: 1px solid #383838;
+      margin-top: 12px;
+      transition: .2s;
+    }
+
+    .contact-option:hover {
+      background: #1b1b1b;
+      border-color: #888;
+    }
+
+    .contact-option strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .contact-option span {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .coming-soon {
+      opacity: .55;
+      cursor: default;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        height: 72px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #0d0d0d;
+        border-bottom: 1px solid #333;
+        padding: 25px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        z-index: 20;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+
+      h1 {
+        letter-spacing: -4px;
+      }
+
+      .hero-art {
+        width: 300px;
+        height: 300px;
+        right: -180px;
+        opacity: .35;
+      }
+
+      .services-grid,
+      .work-preview {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .statement {
+        padding: 90px 0;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+
+      .contact-popup {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="header">
-  <a class="logo" href="index.html">TROGENZ<span>®</span></a>
-  <button class="menu-toggle" aria-label="Open menu">MENU</button>
-  <nav class="nav">
-    <a class="active" href="index.html">Home</a>
-    <a href="work.html">Selected work</a>
-    <a href="services.html">Services</a>
-    <a href="about.html">Studio</a>
-    <a class="nav-contact" href="#contact">Let's talk ↗</a>
-  </nav>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="hero-top">
-      <span>INDEPENDENT DIGITAL STUDIO</span>
-      <span>EST. 2026 — INDIA</span>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">TROGENZ<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <button class="nav-contact" onclick="openContact()">LET'S TALK ↗</button>
+          </li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <h1>Ideas made<br><span class="serif">digital.</span></h1>
+  <main>
 
-    <div class="hero-bottom">
-      <p>We design and build thoughtful digital experiences for businesses, brands and creative projects.</p>
-      <a class="circle-link" href="work.html" aria-label="Explore selected work">↘</a>
-    </div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Independent digital studio · Est. 2026</p>
 
-    <div class="hero-art">
-      <div class="art-lines"></div>
-      <div class="art-shape shape-one"></div>
-      <div class="art-shape shape-two"></div>
-      <div class="art-caption">FORM / FUNCTION / FEELING</div>
-      <span class="art-index">T—001</span>
-    </div>
-  </section>
+          <h1>
+            Ideas made<br>
+            <span>digital.</span>
+          </h1>
 
-  <section class="intro section">
-    <div class="eyebrow">01 — THE APPROACH</div>
-    <div class="intro-grid">
-      <h2>Good design<br>has a <span class="serif">purpose.</span></h2>
-      <div class="intro-copy">
-        <p>We believe a website should do more than look good. It should communicate clearly, feel effortless to use and give every idea a place to grow.</p>
-        <a class="under-link" href="about.html">A little about us <span>↗</span></a>
-      </div>
-    </div>
-  </section>
+          <p class="hero-description">
+            We create modern websites and digital experiences
+            that help ideas become something extraordinary.
+          </p>
 
-  <section class="services-preview section">
-    <div class="section-heading">
-      <div>
-        <div class="eyebrow">02 — WHAT WE DO</div>
-        <h2>Our <span class="serif">expertise.</span></h2>
-      </div>
-      <a class="under-link" href="services.html">All services ↗</a>
-    </div>
-
-    <div class="service-list">
-      <a href="services.html" class="service-line">
-        <span>01</span><h3>Website design</h3><span class="line-arrow">↗</span>
-      </a>
-      <a href="services.html" class="service-line">
-        <span>02</span><h3>Business websites</h3><span class="line-arrow">↗</span>
-      </a>
-      <a href="services.html" class="service-line">
-        <span>03</span><h3>Website redesign</h3><span class="line-arrow">↗</span>
-      </a>
-      <a href="services.html" class="service-line">
-        <span>04</span><h3>Interactive projects</h3><span class="line-arrow">↗</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="work-preview section">
-    <div class="section-heading">
-      <div>
-        <div class="eyebrow">03 — SELECTED WORK</div>
-        <h2>Made with <span class="serif">intention.</span></h2>
-      </div>
-      <a class="under-link" href="work.html">Explore all work ↗</a>
-    </div>
-
-    <div class="project-grid">
-      <a class="project project-large" href="work.html">
-        <div class="project-image verdant-art">
-          <span class="art-word">V.</span>
-          <span class="image-label">RESTAURANT CONCEPT</span>
+          <div class="hero-actions">
+            <button class="primary-btn" onclick="openContact()">LET'S TALK ↗</button>
+            <a href="work.html" class="text-link">Explore our work →</a>
+          </div>
         </div>
-        <div class="project-meta"><span>01 / WEB CONCEPT</span><span>VERDANT ↗</span></div>
-      </a>
+      </div>
 
-      <a class="project" href="work.html">
-        <div class="project-image noir-art">
-          <span class="noir-word">NOIR</span>
-          <span class="image-label">FASHION CONCEPT</span>
+      <div class="hero-art">
+        <div class="art-center"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">01 / Introduction</p>
+
+        <h2 class="section-title">
+          Digital experiences<br>
+          built with <span>purpose.</span>
+        </h2>
+
+        <p class="intro-text">
+          Trogenz Studio is an independent creative project focused
+          on website design, digital experiences and experiments.
+          Our goal is simple: make the internet more interesting,
+          one project at a time.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">02 / What we do</p>
+
+        <h2 class="section-title">
+          Thoughtful design.<br>
+          <span>Useful digital work.</span>
+        </h2>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01 —</span>
+            <h3>Website Design</h3>
+            <p>Modern, clean websites designed around your brand and goals.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-number">02 —</span>
+            <h3>Development</h3>
+            <p>Responsive websites built for phones, tablets and computers.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-number">03 —</span>
+            <h3>Creative Projects</h3>
+            <p>Interactive experiments, games and original digital ideas.</p>
+          </article>
         </div>
-        <div class="project-meta"><span>02 / WEB CONCEPT</span><span>NOIR ↗</span></div>
-      </a>
+
+        <p style="margin-top:30px">
+          <a href="services.html" class="text-link">Explore services →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">03 / Selected work</p>
+
+        <h2 class="section-title">
+          A little of what<br>
+          we've been <span>creating.</span>
+        </h2>
+
+        <div class="work-preview">
+          <a href="work.html" class="work-card">
+            <span class="category">Website concept · 01</span>
+            <div>
+              <h3>VERDANT</h3>
+              <p>A clean restaurant website concept.</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+
+          <a href="work.html" class="work-card">
+            <span class="category">Website concept · 02</span>
+            <div>
+              <h3>NOIR</h3>
+              <p>A minimal fashion brand website concept.</p>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </div>
+
+        <p style="margin-top:30px">
+          <a href="work.html" class="text-link">View all projects →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="container">
+        <h2>Make it simple.<br><span>Make it matter.</span></h2>
+        <p>Good ideas deserve great digital experiences.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <p class="section-label">04 / Start a conversation</p>
+        <h2>Have an idea?</h2>
+        <p>Let's explore what we can create together.</p>
+        <button class="primary-btn" onclick="openContact()">LET'S TALK ↗</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 TROGENZ STUDIO</span>
+      <span>Websites that build businesses.</span>
+      <span>Independent digital studio · India</span>
     </div>
-  </section>
+  </footer>
 
-  <section class="statement">
-    <div class="eyebrow">A NOTE FROM THE STUDIO</div>
-    <h2>Less, but<br><span class="serif">better.</span></h2>
-    <p>Thoughtful ideas. Clear design. Useful experiences.</p>
-  </section>
+  <!-- CONTACT POPUP -->
 
-  <section class="contact-section section" id="contact">
-    <div class="eyebrow">04 — START A CONVERSATION</div>
-    <h2>Have something<br>in <span class="serif">mind?</span></h2>
-    <p>Tell us what you're thinking. We can explore the idea together.</p>
-    <a class="dark-button" href="services.html">Explore services ↗</a>
-    <small>Project enquiries are handled through a parent-managed contact.</small>
-  </section>
-</main>
+  <div class="popup-overlay" id="contactPopup" onclick="closeContactOutside(event)">
+    <div class="contact-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button class="close-popup" onclick="closeContact()" aria-label="Close popup">×</button>
 
-<footer class="footer">
-  <a class="logo" href="index.html">TROGENZ<span>®</span></a>
-  <span>INDEPENDENT DIGITAL STUDIO</span>
-  <span>© 2026 TROGENZ</span>
-</footer>
-<script src="script.js"></script>
+      <h2 id="popupTitle">Let's talk.</h2>
+      <p>Choose how you'd like to contact Trogenz Studio.</p>
 
-  <div class="contact-options">
-  <h2>Let's talk.</h2>
-  <p>Choose how you'd like to contact us.</p>
+      <a
+        class="contact-option"
+        href="https://www.instagram.com/trogenz.web/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <strong>Instagram ↗</strong>
+        <span>@trogenz.web</span>
+      </a>
 
-  <a href="https://www.instagram.com/trogenz.web/"
-     target="_blank" rel="noopener">
-    Instagram — @trogenz.web
-  </a>
+      <div class="contact-option coming-soon">
+        <strong>WhatsApp</strong>
+        <span>Coming Soon</span>
+      </div>
+    </div>
+  </div>
 
-  <a href="#" class="whatsapp-disabled"
-     onclick="return false;">
-    WhatsApp — Coming Soon
-  </a>
-</div>
+  <script>
+    const popup = document.getElementById("contactPopup");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    function openContact() {
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+      navLinks.classList.remove("open");
+    }
+
+    function closeContact() {
+      popup.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function closeContactOutside(event) {
+      if (event.target === popup) {
+        closeContact();
+      }
+    }
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeContact();
+      }
+    });
+  </script>
+
 </body>
 </html>
